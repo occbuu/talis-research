@@ -1,0 +1,30 @@
+[
+  {
+    "file": "TALIS2024_teachers_NoESE_CSV.zip",
+    "url": "https://webfs.oecd.org/talis/2024/core/TALIS2024_teachers_NoESE_CSV.zip",
+    "bytes": 157211600,
+    "sha256": "c6462a208ea44b12ee4bf5decd0bab047edbb67d381b0ab3153cba4c0f309074",
+    "retrieved": "2026-12-02",
+    "zip_members": [
+      "ttgintt4.csv",
+      "atgintt4.csv",
+      "btgintt4.csv",
+      "ctgintt4.csv"
+    ],
+    "identical_to_existing_archive": true
+  },
+  {
+    "file": "TALIS2024_principals_NoESE_CSV.zip",
+    "url": "https://webfs.oecd.org/talis/2024/core/TALIS2024_principals_NoESE_CSV.zip",
+    "bytes": 7679089,
+    "sha256": "c886655c7c77e57deac7c47cef1646c1f860efe08793ef142226ea2ce7fc827b",
+    "retrieved": "2026-12-02",
+    "zip_members": [
+      "tcgintt4.csv",
+      "acgintt4.csv",
+      "bcgintt4.csv",
+      "ccgintt4.csv"
+    ],
+    "identical_to_existing_archive": true
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "T4SCHLOC": {
+    "1": "Rural (up to 3,000 people)",
+    "2": "Town (3,001 to 100,000 people)",
+    "3": "City (more than 100,000 people)",
+    "2147483622": "Not administered",
+    "2147483634": "Omitted or invalid"
+  },
+  "TC4G13": {
+    "1": "Publicly-managed",
+    "2": "Privately-managed",
+    "2147483622": "Not administered",
+    "2147483634": "Omitted or invalid"
+  },
+  "source": "https://webfs.oecd.org/talis/2024/core/TALIS2024_principals_NoESE_Stata.zip"
+}

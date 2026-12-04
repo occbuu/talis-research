@@ -1,0 +1,38 @@
+{
+  "systems": 49,
+  "teachers": 99545,
+  "schools": 10142,
+  "test_families": {
+    "primary": 588,
+    "moderation": 196,
+    "moderation_fe": 196
+  },
+  "explicit_school_indicator_check": {
+    "T4DRTWCI": {
+      "coefficient_differences": {
+        "teacher_leadership": 3.608224830031759e-16,
+        "collaboration": 2.220446049250313e-16,
+        "efficacy": 1.1102230246251565e-16
+      },
+      "interaction_differences": {
+        "shortage_x_collaboration": 1.9949319973733282e-16,
+        "shortage_x_efficacy": 7.28583859910259e-16
+      },
+      "school_indicator_total_r2": 0.41620369134595525,
+      "within_r2": 0.3187988989336399
+    },
+    "T4DRTIIA": {
+      "coefficient_differences": {
+        "teacher_leadership": 3.3306690738754696e-16,
+        "collaboration": 2.220446049250313e-16,
+        "efficacy": 2.220446049250313e-16
+      },
+      "interaction_differences": {
+        "shortage_x_collaboration": 4.3021142204224816e-16,
+        "shortage_x_efficacy": 6.956241138666996e-16
+      },
+      "school_indicator_total_r2": 0.3877011984421408,
+      "within_r2": 0.2886926162967931
+    }
+  }
+}
