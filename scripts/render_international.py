@@ -75,7 +75,7 @@ rows.append(['All included',int(included.practice_administered.sum()),int(includ
  number(included.complete.sum()/included.schools.sum(),1),int(included.singleton_schools.sum()),int(included.fe_teachers.sum())])
 tab('flow.tex','Analytic coverage and contributing within-school samples','flow','lrrrrrrr',
  ['System','Block given','$n$','Retained \\%','Schools','Mean size','Singletons','FE $n$'],rows,
- r'Focal primary systems and the total across all included systems. Singapore appears in Figure 1 and Table S10 because its subject item is suppressed. FE counts exclude singleton schools explicitly; standardisation still uses the common full sample. Table S1 reports coverage and exclusions for every reporting unit.')
+ r'Focal primary systems and the total across all included systems. Descriptive Figure 2 includes Singapore. Detailed appendix Table S10 reports its subject-free regression estimates. FE counts exclude singleton schools explicitly; standardisation still uses the common full sample. Detailed appendix Table S1 reports coverage and exclusions for every reporting unit.')
 rows=[]
 for key,label in [('support','Frequent principal support'),('shortage','Substantial tool shortage'),
  ('coexistence','Support and shortage'),('pd','Digital professional learning'),('need','Moderate/high digital PL need'),
@@ -111,7 +111,7 @@ for o in OUTCOMES:
                number(v['r2_within'])])
 tab('variance.tex','Viet Nam: sample contributions and variance decomposition','variance','llrrrrr',
  ['Outcome','Model','$n$','Schools','Total $R^2$','$R^2_B$','$R^2_W$'],rows,
- r'$R^2_B$ and $R^2_W$ decompose the predictions of the pooled model into weighted between-school and within-school components. They describe different variance denominators. The FE rows report within-school fit only. Pooled between-school fit uses observed and fitted means from the same sampled teachers and is an in-sample diagnostic. Full system-specific values are in Table S3.')
+ r'$R^2_B$ and $R^2_W$ decompose the predictions of the pooled model into weighted between-school and within-school components. They describe different variance denominators. The FE rows report within-school fit only. Pooled between-school fit uses observed and fitted means from the same sampled teachers and is an in-sample diagnostic. Detailed appendix Table S3 reports system-specific values.')
 rows=[]
 sensitivity={}
 flow_by_system=F.set_index('system')
@@ -127,7 +127,7 @@ for o in OUTCOMES:
       f"{v['fdr_positive']} / {v['fdr_negative']}",restricted['systems'],ci(restricted)])
 tab('moderation.tex','Differences in professional-resource slopes by shortage status','moderation',
  'llp{3.4cm}rrrrr',['Outcome','Model','Interaction','$K$','Mean [95\\% CI]','FDR (+/$-$)',r'$K_{\geq 10}$','Restricted mean [95\\% CI]'],rows,
- r'Both interactions enter together. The restriction requires at least ten contributing schools in each shortage stratum. Pooled and FE system tests use separate BH families. Table S6 gives system estimates. Prediction intervals are in the aggregate results.')
+ r'Both interactions enter together. The restriction requires at least ten contributing schools in each shortage stratum. Pooled and FE system tests use separate BH families. Detailed appendix Table S6 gives system estimates. Prediction intervals are in the aggregate results.')
 rows=[]
 for o in OUTCOMES:
  for k in KEYS:
@@ -345,4 +345,66 @@ for kind,file in [('school','international_coefficients.pdf'),('teacher','within
  fig.legend([Line2D([],[],color='#8b969c',marker='s'),Line2D([],[],color='#176379',marker='o')],
             labels,loc='upper center',ncol=2,frameon=False)
  fig.tight_layout(rect=(0,0,1,.94));fig.savefig(DEST/file,bbox_inches='tight');plt.close(fig)
+
+# Condensed supplement and conceptual exhibit use the existing estimates.
+summary_rows=[]
+for outcome in OUTCOMES:
+ for term in KEYS[3:]:
+  estimates=[J['models'][system][outcome]['school_fe']['terms'][term]['estimate'] for system in ORDER]
+  vietnam=J['models']['VNM'][outcome]
+  summary_rows.append([outcome_name(outcome),LABELS[term],f'{sum(b>0 for b in estimates)}/{len(estimates)}',
+                       f'[{number(min(estimates))}, {number(max(estimates))}]',
+                       ci(vietnam['full']['terms'][term]),ci(vietnam['school_fe']['terms'][term])])
+tab('concise_fe.tex','Within-school associations and the Viet Nam comparison','compactfe','lp{3.3cm}rrrr',
+    ['Outcome','Professional resource','Positive','FE range','Viet Nam full','Viet Nam FE'],summary_rows,
+    r'Ranges and sign counts describe the 49 primary systems. Viet Nam intervals use 100 Fay replicates. Complete estimates appear in Detailed appendix Table S11.')
+summary_rows=[]
+for outcome in OUTCOMES:
+ for term in KEYS:
+  changes={c:J['ipw'][c]['models'][outcome]['terms'][term]['estimate']-
+             J['models'][c][outcome]['full']['terms'][term]['estimate'] for c in ORDER}
+  most_changed=max(changes,key=lambda c:abs(changes[c]))
+  summary_rows.append([outcome_name(outcome),LABELS[term],number(np.median(np.abs(list(changes.values())))),
+                       number(abs(changes[most_changed])),J['names'][most_changed],number(changes['VNM'])])
+tab('concise_ipw.tex','Changes after retention reweighting','compactipw','lp{3cm}rrlr',
+    ['Outcome','Predictor','Median absolute','Max absolute','System at max.','Viet Nam change'],summary_rows,
+    r'Each change is the retention-weighted coefficient minus the full-model coefficient on the same complete records. Detailed appendix Tables S4 and S14 give system estimates.')
+
+from matplotlib.patches import FancyBboxPatch
+fig,ax=plt.subplots(figsize=(9.1,5.2))
+ax.set(xlim=(0,1),ylim=(0,1))
+ax.axis('off')
+def framework_box(x,y,w,h,title,description,edge,fill):
+ ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=.009,rounding_size=.015',
+                             facecolor=fill,edgecolor=edge,linewidth=1.15))
+ ax.text(x+.014,y+h-.036,title,fontsize=10.0,fontweight='bold',color=edge,va='top')
+ ax.text(x+.014,y+h-.101,description,fontsize=8.6,color='#24343d',va='top',linespacing=1.42)
+ink='#526773'
+ax.plot([.61,.715],[.44,.44],color=ink,lw=1.5,zorder=0)
+ax.text(.6625,.401,'H1',ha='center',va='top',fontsize=9,color=ink)
+ax.plot([.175,.175,.65],[.55,.606,.606],color='#8b581f',linestyle='--',lw=1.25)
+ax.annotate('', xy=(.65,.44), xytext=(.65,.606),
+            arrowprops=dict(arrowstyle='-|>',color='#8b581f',linestyle='--',lw=1.25,
+                            shrinkA=0,shrinkB=0))
+ax.text(.406,.627,'H3  School shortage status',ha='center',va='bottom',fontsize=8.6,color='#8b581f')
+ax.annotate('', xy=(.683,.44), xytext=(.683,.75),
+            arrowprops=dict(arrowstyle='-|>',color='#594726',linestyle='--',lw=1.25,
+                            shrinkA=0,shrinkB=0))
+ax.text(.697,.657,'Exploratory',ha='left',va='center',fontsize=8.4,color='#594726')
+ax.plot([.175,.175,.837,.837],[.28,.23,.23,.28],color=ink,lw=1.25,zorder=0)
+ax.text(.51,.237,'H2  School-report association',ha='center',va='bottom',fontsize=8.6,color=ink)
+framework_box(.04,.75,.92,.18,'System context',
+  'Prevalence of principal-reported shortages\nExploratory meta-regression of slopes across systems','#594726','#f8f3e7')
+framework_box(.04,.28,.27,.27,'School conditions',
+  'Principal reports\nTool shortages, digital support\nand instructional leadership','#1e5368','#edf5f8')
+framework_box(.35,.28,.26,.27,'Professional resources',
+  'Teacher reports\nCollaboration, digital efficacy,\nprofessional learning and\nteacher leadership','#226251','#eef7f2')
+framework_box(.715,.28,.245,.27,'Digital teaching',
+  'Teacher reports\nWhole-class instruction\nIndividualised instruction\nand assessment','#1e5368','#edf5f8')
+ax.text(.04,.162,'H1  Professional resources and practice, including within the same school',fontsize=9.0,color='#24343d')
+ax.text(.04,.109,'H2  School-report associations before and after adjustment for teacher resources',fontsize=9.0,color='#24343d')
+ax.text(.04,.056,'H3  Differences in professional-resource slopes by school shortage status',fontsize=9.0,color='#24343d')
+fig.savefig(DEST/'conceptual_framework.pdf',bbox_inches='tight',pad_inches=.12)
+plt.close(fig)
+
 print('Rendered the current comparison and supplementary analyses.')

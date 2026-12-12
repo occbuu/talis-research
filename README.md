@@ -21,7 +21,7 @@ If you already have both archives, pass their containing directory. This verifie
 python reproduce.py --offline --data-dir "PATH_TO_OECD_ARCHIVES"
 ```
 
-The full run can take several minutes. No LaTeX installation is needed to run the analysis. The scripts write editable TeX tables and vector PDF figures to `outputs/assets/`.
+The full run can take several minutes. No LaTeX installation is needed to run the analysis. The scripts write the detailed and concise TeX tables, three result figures and a conceptual framework as vector PDFs to `outputs/assets/`.
 
 | Path | Contents |
 | --- | --- |
@@ -33,7 +33,7 @@ The full run can take several minutes. No LaTeX installation is needed to run th
 | `reference/` | Frozen provenance and selected aggregate benchmarks |
 | `outputs/` | Generated full estimates, diagnostics and exhibits |
 
-Raw archives, generated files and local environments are excluded from Git. The repository contains public-use download references and aggregate results. The corresponding author can use the anonymous supplementary code archive in the LAE submission package during double-anonymous review.
+Raw archives, generated files and local environments are excluded from Git. The repository contains public-use download references and aggregate results. The LaTeX submission package includes a separate anonymous replication archive for double-anonymous review.
 
 ## Publish a Git copy
 
